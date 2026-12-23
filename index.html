@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It</title>
+<meta name="description" content="SpeechReader turns speech into text that describes how it sounds, so that any text-only AI can answer questions about it or rewrite it, and then turns the text back into speech.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main id="top">
+<header class="hero">
+<h1>SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It</h1>
+<p class="authors">Yi-Jen Shih<sup>1,2,*</sup>, Haohe Liu<sup>2</sup>, Puyuan Peng<sup>2</sup>, David Harwath<sup>1</sup>,
+Abdelrahman Mohamed<sup>2</sup></p>
+<p class="affils"><span><sup>1</sup>The University of Texas at Austin</span> <span><sup>2</sup>FAIR, Meta Superintelligence
+Labs</span></p>
+<p class="contrib"><sup>*</sup>Work done at Meta</p>
+<div class="links" id="links"></div>
+<figure class="concept"><img class="wide" src="assets/concept.svg" alt="Speech is encoded as SpectroText; an off-the-shelf, frozen text LLM reads it with an instruction (“Emphasize ‘black’.”), the Syntax Definition and few-shot examples or a skill, and writes an edited SpectroText or a text answer; the decoder turns the edited SpectroText into speech."><img class="narrow"
+src="assets/concept-narrow.svg" alt="The same pipeline, top to bottom."><figcaption>SpeechReader writes a recording as
+readable text, one line per speech sound with its timing, pitch, loudness and voice. A LLM that reads only text, and
+never hears the audio, answers questions about it or rewrites it to follow an instruction; SpeechReader then turns the
+new text back into speech.</figcaption></figure>
+<nav class="toc" aria-label="Sections"><a href="#reconstruction">Reconstruction</a><a
+href="#editing">Editing</a><a href="#cloning">Voice Cloning</a><a href="#multiturn">Multiturn Edit</a></nav>
+</header>
+
+<section id="reconstruction" class="sec">
+<div class="sec-head"><h2>Reconstruction</h2><p>Each recording is turned into text and straight back into speech; no AI
+changes anything here.</p></div>
+<div class="md" id="md-reconstruction"></div>
+</section>
+
+
+<section id="editing" class="sec">
+<div class="sec-head"><h2>Editing</h2><p>An AI follows an instruction by rewriting the text, and the new text becomes new
+speech.</p></div>
+<div class="md" id="md-editing"></div>
+</section>
+
+<section id="cloning" class="sec">
+<div class="sec-head"><h2>Voice Cloning</h2><p>From a short voice sample, an AI writes a new sentence in that
+voice.</p></div>
+<div class="md" id="md-cloning"></div>
+</section>
+
+<section id="multiturn" class="sec">
+<div class="sec-head"><h2>Multiturn Edit</h2><p>A listener says what is still wrong, and the AI makes another attempt until
+it is right.</p></div>
+<div class="md" id="md-multiturn"></div>
+</section>
+
+<footer><p>Page code: Apache-2.0. Texts and generated audio: CC BY-NC 4.0. Recordings: LibriTTS-R / LibriTTS and VCTK
+(CC BY 4.0), Common Voice and VoxPopuli (CC0), via SpeechEditBench (Apache-2.0) and Seed-TTS-eval (MIT); see
+<a href="LICENSE-CONTENT.md">LICENSE-CONTENT.md</a>.</p></footer>
+</main>
+<noscript><p style="padding:20px">This page needs JavaScript to show its examples.</p></noscript>
+<script src="data/site.js"></script>
+<script src="data/recon.js"></script>
+<script src="data/understanding.js"></script>
+<script src="data/editing.js"></script>
+<script src="data/cloning.js"></script>
+<script src="data/multiturn.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
